@@ -1,0 +1,12 @@
+[
+  {
+    "guid": "9b2d7c14-77a0-4c2e-9a41-5e6f7a8b9c02",
+    "typeName": "RelationalDatabase",
+    "version": 2,
+    "updateTime": "2026-11-02T10:15:00.000+00:00",
+    "properties": {
+      "displayName": "orders",
+      "qualifiedName": "Database::orders"
+    }
+  }
+]

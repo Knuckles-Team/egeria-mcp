@@ -130,13 +130,16 @@ def _element_properties(el: dict) -> dict:
 
 
 def _core_fields(el: dict, header: dict, props: dict) -> dict[str, Any]:
-    """The five well-known fields every flattened element carries."""
+    """The well-known fields every flattened element carries, header values as the store returned them."""
     type_info = _as_dict(header.get("type"))
+    versions = _as_dict(header.get("versions"))
     return {
         "guid": el.get("guid") or header.get("guid") or header.get("GUID"),
         "typeName": props.get("typeName")
         or type_info.get("typeName")
         or el.get("typeName"),
+        "version": versions.get("version", header.get("version")),
+        "updateTime": versions.get("updateTime", header.get("updateTime")),
         "displayName": props.get("displayName") or props.get("name"),
         "qualifiedName": props.get("qualifiedName"),
         "summary": props.get("summary") or props.get("description"),

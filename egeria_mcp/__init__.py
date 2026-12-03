@@ -90,6 +90,11 @@ from scion_sdk.connector import Connector
 
 from egeria_mcp.api_client import EgeriaApi
 from egeria_mcp.auth import get_client
+from egeria_mcp.writeback_sink import catalog_sink
+
+# The SDK registers write-back sinks by domain (imported above); the connector
+# exposes the catalog sink for the governed path.
+WRITEBACK_SINKS = (catalog_sink,)
 
 connector = Connector(
     api=EgeriaApi,

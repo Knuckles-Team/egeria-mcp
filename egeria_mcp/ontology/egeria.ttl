@@ -19,12 +19,47 @@
     Egeria: GlossaryCategory. ArchiMate: Strategy → (taxonomy of) Concept.""" ;
     rdfs:subClassOf core:Concept .
 
+:CatalogGlossaryTerm a owl:Class ;
+    rdfs:label "Catalog glossary term" ;
+    rdfs:comment "A glossary term served from the Egeria open metadata store, with its instance header (guid, type name, version, update time)." ;
+    rdfs:subClassOf core:GlossaryTerm .
+
+:CatalogDataAsset a owl:Class ;
+    rdfs:label "Catalog data asset" ;
+    rdfs:comment "A data asset served from the Egeria open metadata store, with its instance header." ;
+    rdfs:subClassOf core:DataAsset .
+
+:CatalogLineageRelationship a owl:Class ;
+    rdfs:label "Catalog lineage relationship" ;
+    rdfs:comment "A lineage relationship (DataFlow edge) served from the Egeria open metadata store, with its instance header." ;
+    rdfs:subClassOf core:Concept .
+
 :confidentialityLevel a owl:DatatypeProperty ;
     rdfs:label "confidentiality level" ;
     rdfs:comment """Confidentiality classification applied to an asset (e.g.
     Unclassified, Internal, Confidential, Restricted). Sourced from an Egeria
     Confidentiality classification; carried as a property so the policy router can
     gate routing on it without a separate node lookup.""" ;
+    rdfs:range xsd:string .
+
+:typeName a owl:DatatypeProperty ;
+    rdfs:label "typeName" ;
+    rdfs:comment "Open metadata type name of an element, from its header." ;
+    rdfs:range xsd:string .
+
+:version a owl:DatatypeProperty ;
+    rdfs:label "version" ;
+    rdfs:comment "Version of an element, from its header; a write names the version it expects." ;
+    rdfs:range xsd:integer .
+
+:updateTime a owl:DatatypeProperty ;
+    rdfs:label "updateTime" ;
+    rdfs:comment "Time of the last update of an element, from its header." ;
+    rdfs:range xsd:string .
+
+:properties a owl:DatatypeProperty ;
+    rdfs:label "properties" ;
+    rdfs:comment "Type-specific properties of an element as the store returned them." ;
     rdfs:range xsd:string .
 
 :derivesFrom a owl:ObjectProperty ;

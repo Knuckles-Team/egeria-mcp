@@ -1,0 +1,71 @@
+@prefix ac: <https://knuckles-team.github.io/ontology/access#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix egeria: <https://knuckles-team.github.io/ontology/connector/egeria#> .
+@prefix egac: <https://knuckles-team.github.io/ontology/connector/egeria-access#> .
+
+# Catalog record contracts: glossary terms, data assets and lineage relationships
+# as the engine reads them at sync time through arbora. Each names an existing
+# tool; every record carries the open metadata instance header.
+
+egac:glossaryTermAccess a ac:AccessContract ;
+    ac:classIri egeria:CatalogGlossaryTerm ;
+    ac:sourceId "egeria-mcp" ;
+    ac:entity "glossary_term" ;
+    ac:keyField "guid" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "egeria_glossary_lookup" ;
+    ac:pagination "none" .
+
+egac:glossaryTermTypeName a ac:PropertyBinding ;
+    ac:contract egac:glossaryTermAccess ; ac:property egeria:typeName ; ac:field "typeName" .
+
+egac:glossaryTermVersion a ac:PropertyBinding ;
+    ac:contract egac:glossaryTermAccess ; ac:property egeria:version ; ac:field "version" .
+
+egac:glossaryTermUpdateTime a ac:PropertyBinding ;
+    ac:contract egac:glossaryTermAccess ; ac:property egeria:updateTime ; ac:field "updateTime" .
+
+egac:glossaryTermProperties a ac:PropertyBinding ;
+    ac:contract egac:glossaryTermAccess ; ac:property egeria:properties ; ac:field "properties" .
+
+egac:dataAssetAccess a ac:AccessContract ;
+    ac:classIri egeria:CatalogDataAsset ;
+    ac:sourceId "egeria-mcp" ;
+    ac:entity "data_asset" ;
+    ac:keyField "guid" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "egeria_find_data_assets" ;
+    ac:pagination "none" .
+
+egac:dataAssetTypeName a ac:PropertyBinding ;
+    ac:contract egac:dataAssetAccess ; ac:property egeria:typeName ; ac:field "typeName" .
+
+egac:dataAssetVersion a ac:PropertyBinding ;
+    ac:contract egac:dataAssetAccess ; ac:property egeria:version ; ac:field "version" .
+
+egac:dataAssetUpdateTime a ac:PropertyBinding ;
+    ac:contract egac:dataAssetAccess ; ac:property egeria:updateTime ; ac:field "updateTime" .
+
+egac:dataAssetProperties a ac:PropertyBinding ;
+    ac:contract egac:dataAssetAccess ; ac:property egeria:properties ; ac:field "properties" .
+
+egac:lineageRelationshipAccess a ac:AccessContract ;
+    ac:classIri egeria:CatalogLineageRelationship ;
+    ac:sourceId "egeria-mcp" ;
+    ac:entity "lineage_relationship" ;
+    ac:keyField "guid" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "egeria_lineage_scan" ;
+    ac:pagination "none" .
+
+egac:lineageRelationshipTypeName a ac:PropertyBinding ;
+    ac:contract egac:lineageRelationshipAccess ; ac:property egeria:typeName ; ac:field "typeName" .
+
+egac:lineageRelationshipVersion a ac:PropertyBinding ;
+    ac:contract egac:lineageRelationshipAccess ; ac:property egeria:version ; ac:field "version" .
+
+egac:lineageRelationshipUpdateTime a ac:PropertyBinding ;
+    ac:contract egac:lineageRelationshipAccess ; ac:property egeria:updateTime ; ac:field "updateTime" .
+
+egac:lineageRelationshipProperties a ac:PropertyBinding ;
+    ac:contract egac:lineageRelationshipAccess ; ac:property egeria:properties ; ac:field "properties" .

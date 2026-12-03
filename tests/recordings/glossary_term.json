@@ -1,0 +1,13 @@
+[
+  {
+    "guid": "3f1c0a9e-5a1b-4d9a-8e55-0c1d2e3f4a51",
+    "typeName": "GlossaryTerm",
+    "version": 3,
+    "updateTime": "2026-11-02T10:15:00.000+00:00",
+    "properties": {
+      "displayName": "Customer",
+      "qualifiedName": "Term::Customer",
+      "summary": "A party that buys."
+    }
+  }
+]

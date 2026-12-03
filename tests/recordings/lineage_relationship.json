@@ -1,0 +1,11 @@
+[
+  {
+    "guid": "c4e8d210-1b3a-4f65-a7d9-2f3e4d5c6b03",
+    "typeName": "DataFlow",
+    "version": 1,
+    "updateTime": "2026-11-02T10:15:00.000+00:00",
+    "properties": {
+      "label": "produces"
+    }
+  }
+]

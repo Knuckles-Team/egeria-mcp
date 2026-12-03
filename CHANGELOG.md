@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.3] - 2026-12-03
+
+### Added
+- Version-checked catalog write sink `CatalogWriteSink` (`CONN-EGERIA-MCP-CONNECTOR-CONTENT-R003`): applies a released change set, refuses `METADATA_VERSION_CONFLICT` and `CHANGE_SET_NOT_RELEASED` before any store write, and maps each proposal to its GUID and new version.
+- Catalog access contracts, recordings and classes for glossary terms, data assets and lineage relationships (`CONN-EGERIA-MCP-CONNECTOR-CONTENT-R002`); records keep the instance header (GUID, type name, version, update time).
+
+### Changed
+- Generated `specs/*/status.json` files are untracked and ignored; tests are bound to their spec rows.
+
 ## [2.4.2] - 2026-12-03
 
 ### Changed

@@ -14,14 +14,16 @@ matches a class federated by ``egeria_mcp.ontology`` (``egeria.ttl``).
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
+    ContractSource,
     ChangeSet,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -30,8 +32,16 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("egeria_mcp.kg")
 
-_ENTITY_BINDING = IngestBinding(connector="egeria-mcp", stream="egeria")
-_DOCUMENT_BINDING = IngestBinding(connector="egeria-mcp", stream="egeria-documents")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_ENTITY_BINDING = CONTRACT.bind("egeria-mcp", "egeria")
+_DOCUMENT_BINDING = CONTRACT.bind("egeria-mcp", "egeria-documents")
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:

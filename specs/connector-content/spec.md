@@ -1,5 +1,7 @@
 # CONN-EGERIA-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.data.egeria-mcp — egeria-mcp
+
 Owner: egeria-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories

@@ -1,5 +1,7 @@
 # CONN-EGERIA-MCP-SDK-CENTRALIZATION — SDK centralized capabilities
 
+Part: conn.data.egeria-mcp — egeria-mcp
+
 Owner: egeria-mcp. Cross-repo IDs: SCION-CENTRALIZED-CAPABILITIES.
 
 ## Purpose and user stories

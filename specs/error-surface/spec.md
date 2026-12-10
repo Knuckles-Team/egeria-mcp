@@ -1,5 +1,7 @@
 # CONN-EGERIA-MCP-ERROR-SURFACE — Typed tool errors for Egeria failures
 
+Part: conn.data.egeria-mcp — egeria-mcp
+
 Owner: egeria-mcp. Cross-repo IDs: none.
 
 ## Purpose and user stories

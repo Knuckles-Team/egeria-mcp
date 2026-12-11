@@ -3,9 +3,8 @@
 from pathlib import Path
 
 import pytest
-
-rdflib = pytest.importorskip("rdflib")
-from rdflib.namespace import OWL, RDF, RDFS  # noqa: E402
+import rdflib
+from rdflib.namespace import OWL, RDF, RDFS
 
 CORE = "https://knuckles-team.github.io/ontology/core#"
 CONNECTOR = "https://knuckles-team.github.io/ontology/connector/egeria#"

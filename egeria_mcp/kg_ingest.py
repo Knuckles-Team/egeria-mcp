@@ -20,8 +20,8 @@ from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
-    ContractSource,
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
     IngestError,
@@ -296,7 +296,7 @@ async def ingest_catalog(
     def _safe(fn: Any) -> list[dict[str, Any]]:
         try:
             return fn() or []
-        except Exception as e:  # noqa: BLE001 — one source empty must not abort
+        except Exception as e:  # one source empty must not abort
             logger.debug("KG ingest source failed: error_type=%s", type(e).__name__)
             return []
 

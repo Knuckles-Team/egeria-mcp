@@ -159,4 +159,4 @@ class CatalogWriteSink:
         return result
 
 
-catalog_sink = register_sink(CatalogWriteSink())  # type: ignore[arg-type]
+catalog_sink = register_sink(CatalogWriteSink())

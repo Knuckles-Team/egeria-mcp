@@ -1,6 +1,5 @@
 """Surface contracts: tool use, links, data locations and business roles."""
 
-# ruff: noqa: E501
 # fmt: off
 from scion_sdk.surface_contracts import (
     BusinessRole,

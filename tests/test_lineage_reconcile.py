@@ -113,7 +113,7 @@ def test_reconcile_idempotent_rerun_no_duplicate_asset():
     second = reconcile_openlineage_asset(api, _GOOD_DATASET)
     assert first["guid"] == second["guid"]
     assert second["reused"] is True
-    assert len(api._assets) == 1  # noqa: SLF001 — internal state check
+    assert len(api._assets) == 1  # internal state check
 
 
 def test_reconcile_idempotent_rerun_no_duplicate_lineage_edge():

@@ -1,27 +1,12 @@
 """CA-46-W05: egeria_asset_for_kg_node — KG node id -> Egeria GUID round trip.
 
-Split out from test_lineage_reconcile.py because ``egeria_mcp.kg_ingest``
-(needed for ``asset_for_kg_node``) transitively imports
-the knowledge-graph ingest path, which requires the
-certified ``medulla.numeric`` native kernel wheel — not importable in
-every environment (pre-existing: ``tests/test_kg_ingest.py`` hits the identical
-``ImportError`` at collection). Isolating the dependency here means only these
-tests skip when it's missing, not the whole reconcile/scan test suite.
+Split out from test_lineage_reconcile.py: it covers
+``egeria_mcp.kg_ingest.asset_for_kg_node`` on its own.
 """
 
 from __future__ import annotations
 
-import pytest
-
-kg_ingest = pytest.importorskip(
-    "egeria_mcp.kg_ingest",
-    reason=(
-        "the SDK ingest path requires the medulla native numeric "
-        "kernel wheel, not importable in this environment"
-    ),
-    exc_type=ImportError,  # the kernel gap raises ImportError, not ModuleNotFoundError
-)
-asset_for_kg_node = kg_ingest.asset_for_kg_node
+from egeria_mcp.kg_ingest import asset_for_kg_node
 
 _GOOD_DATASET = "iceberg://lakehouse/sales/orders@snap-42"
 

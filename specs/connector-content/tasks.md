@@ -17,3 +17,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T011 [US3] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.1 Verify the REST contract and type names against Egeria 6.3.
 - [x] T012 [US3] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.2 Check the platform version at startup.
 - [x] T013 [US3] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.3 Docs and examples run the current release.
+- [ ] T014 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1 Add the runtime coverage verification: `tests/test_runtime_coverage.py` loads the pinned OMAS universe fixture and the served tool registry and asserts that every universe operation maps to exactly one served tool; bound test `tests/test_runtime_coverage.py::test_omas_universe_is_covered` (planned).

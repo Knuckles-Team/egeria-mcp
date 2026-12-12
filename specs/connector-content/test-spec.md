@@ -21,3 +21,14 @@ Governing spec: [spec.md](spec.md).
 - `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.1`: planned proof `tests/test_egeria_63_contract.py::test_tools_round_trip_against_the_63_type_system`. Expected: Recorded 6.3 fixtures round-trip; a removed type yields `UNSUPPORTED_TYPE`.
 - `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.2`: planned proof `tests/test_egeria_63_contract.py::test_older_platform_refuses_writes_and_names_versions`. Expected: A 5.x platform refuses writes with `PLATFORM_VERSION_UNSUPPORTED` and makes no write call.
 - `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004.3`: planned proof `tests/test_egeria_63_contract.py::test_docs_name_no_5x_platform`. Expected: No `egeria-platform:5.` reference remains in docs.
+
+## Row test entries
+
+- `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1`: `tests/test_runtime_coverage.py::test_omas_universe_is_covered` (planned; the verification change adds the test): every operation of the pinned universe fixture maps to exactly one served tool, and the test fails while listing any uncovered operation.
+
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` | n/a: the test validates the pinned universe fixture before it maps anything | n/a: the test input is the pinned universe fixture; a missing fixture refuses the verification before any claim is made | n/a: the verification is a single test pass over a static registry; no runtime state | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (a partially mapped surface fails the test; coverage is all-or-nothing) | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (the mapping is deterministic: same fixture and registry, same result) | n/a: no runtime limit; the fixture is bounded by the pinned universe | n/a: the tool surface is the boundary; the verification reads the registry, not the server | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (a new OMAS universe version re-records the fixture and re-proves the row) |

@@ -1,0 +1,37 @@
+{
+  "topic": "egeria-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Apache Egeria open-metadata API + MCP Server for the Arbora ecosystem."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "egeria-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "An operation is enabled unless its <DOMAIN>TOOL toggle is set false."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Call an operation as act(action='<operation>', params={...}) (ask for reads); find(action='describe', params={'action': '<operation>'}) returns its arguments."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The table above is the required set."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "AGENTS.md is the canonical contributor/agent guidance."
+    }
+  ]
+}

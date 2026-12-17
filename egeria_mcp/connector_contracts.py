@@ -57,8 +57,19 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "egeria_assert_lineage": "write",
     "egeria_asset_for_kg_node": "read",
+    "egeria_asset_search": "read",
     "egeria_audit": "read",
+    "egeria_classify": "destructive",
+    "egeria_create_asset": "write",
+    "egeria_create_collection": "write",
+    "egeria_create_glossary": "write",
+    "egeria_create_project": "write",
+    "egeria_create_term": "write",
+    "egeria_glossary_categories": "read",
+    "egeria_glossary_lookup": "read",
+    "egeria_governance_for": "read",
     "egeria_governed_route": "read",
     "egeria_harvest": "write",
     "egeria_harvest_archer": "write",
@@ -76,7 +87,11 @@ EFFECTS = {
     "egeria_harvest_repositories": "write",
     "egeria_harvest_servicenow": "write",
     "egeria_ingest_catalog": "write",
+    "egeria_lineage": "read",
     "egeria_lineage_scan": "read",
+    "egeria_link_data_flow": "write",
     "egeria_reconcile": "write",
     "egeria_reconcile_openlineage_asset": "write",
+    "egeria_set_classification": "destructive",
+    "egeria_set_confidentiality": "destructive",
 }

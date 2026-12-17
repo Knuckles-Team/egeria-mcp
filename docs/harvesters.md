@@ -10,6 +10,25 @@ or the `egeria_harvest(layer)` MCP tool. A full run does **harvest → reconcile
 Confidentiality scale: **0** Unclassified · **1** Internal · **2** Confidential ·
 **3** Sensitive · **4** Restricted.
 
+### Running a harvest from the command line
+
+```bash
+EGERIA_PLATFORM_URL=https://egeria.example.com:9443 EGERIA_ENABLE_WRITE=true \
+  python -m egeria_mcp.harvest
+```
+
+A harvest writes to Egeria, so it needs `EGERIA_ENABLE_WRITE=true`; the `audit` pass is
+read-only and does not. Install the `harvest` extra (`pymongo`, `pyyaml`) first.
+
+- **Credentials.** Each layer reads its own variables, listed in the tables below and,
+  grouped by source system, in `.env.example`. Leaving a layer's credentials blank
+  leaves that layer inactive. A private env file is also sourced when present (its path
+  is `EGERIA_HARVEST_ENV`; a value already set in the environment wins over the file).
+  Keep that file out of any public repository.
+- **Knowledge-graph mirror.** After the layers run, the harvested catalog (glossary
+  terms, governance rules, assets and lineage) is mirrored into the knowledge graph.
+  This is on by default; set `EGERIA_KG_INGEST=false` to skip it.
+
 ## 1. Ingesters (34 source layers)
 
 ### Infrastructure substrate

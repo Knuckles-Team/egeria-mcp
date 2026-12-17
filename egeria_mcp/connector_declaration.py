@@ -1,0 +1,20 @@
+"""What Egeria provides to the core (SCION-CONNECTOR-CONTROL-R075.9).
+
+Declared in typed code; the served ``connector://resources`` is derived from it.
+"""
+
+from __future__ import annotations
+
+from scion_sdk.manifest.connector_declaration import (
+    CapabilityClaim,
+    ConnectorDeclaration,
+    DashboardCard,
+)
+
+DECLARATION = ConnectorDeclaration(
+    title="Egeria",
+    capabilities=(
+        CapabilityClaim(id="graph", tool="egeria_find_asset"),
+    ),
+    dashboard=DashboardCard(widget_type="egeria", name="Egeria", category="Business", icon="network", env_prefix="EGERIA"),
+)

@@ -21,3 +21,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T015 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006 Egeria lineage analyst agent.
 - [ ] T016 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007 Egeria operator agent.
 - [ ] T017 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008 Egeria Open-Metadata Governance Specialist agent.
+- [ ] T018 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R009 Every hand-written tool states its effect: read, write or destructive.

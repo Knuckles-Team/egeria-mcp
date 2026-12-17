@@ -53,3 +53,30 @@ ROLES = (
     BusinessRole("lineage-analyst", ("verify-catalog", "trace-lineage", "record-lineage", "harvest-estate", "mirror-catalog-to-graph", "find-data-elements"), "Traces and records data lineage, harvests the estate into the catalog and mirrors it to the knowledge graph."),
 )
 # fmt: on
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "egeria_asset_for_kg_node": "read",
+    "egeria_audit": "read",
+    "egeria_governed_route": "read",
+    "egeria_harvest": "write",
+    "egeria_harvest_archer": "write",
+    "egeria_harvest_aris": "write",
+    "egeria_harvest_containers": "write",
+    "egeria_harvest_crm": "write",
+    "egeria_harvest_datastores": "write",
+    "egeria_harvest_erpnext": "write",
+    "egeria_harvest_finance": "write",
+    "egeria_harvest_github": "write",
+    "egeria_harvest_identity": "write",
+    "egeria_harvest_odoo": "write",
+    "egeria_harvest_processes": "write",
+    "egeria_harvest_projects": "write",
+    "egeria_harvest_repositories": "write",
+    "egeria_harvest_servicenow": "write",
+    "egeria_ingest_catalog": "write",
+    "egeria_lineage_scan": "read",
+    "egeria_reconcile": "write",
+    "egeria_reconcile_openlineage_asset": "write",
+}

@@ -5,6 +5,7 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py`, `tests/test_ontology_one_schema.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Rows awaiting bound tests
 
@@ -32,3 +33,4 @@ Governing spec: [spec.md](spec.md).
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` | n/a: the test validates the pinned universe fixture before it maps anything | n/a: the test input is the pinned universe fixture; a missing fixture refuses the verification before any claim is made | n/a: the verification is a single test pass over a static registry; no runtime state | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (a partially mapped surface fails the test; coverage is all-or-nothing) | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (the mapping is deterministic: same fixture and registry, same result) | n/a: no runtime limit; the fixture is bounded by the pinned universe | n/a: the tool surface is the boundary; the verification reads the registry, not the server | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R005.1` (a new OMAS universe version re-records the fixture and re-proves the row) |
+| `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006` | n/a: the declaration is authored code | n/a: it needs only the SDK | n/a: read once at start | n/a: built whole | n/a: deterministic | n/a: bounded | n/a: it gates certification only | n/a: older SDKs never import the module |

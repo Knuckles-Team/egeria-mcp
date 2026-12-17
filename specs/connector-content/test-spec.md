@@ -5,6 +5,9 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py`, `tests/test_ontology_one_schema.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `egeria-lineage-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-003 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `egeria-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `governance_specialist` has exactly one row and the row names only tools the prompt holds. |
 
 ## Rows awaiting bound tests
 

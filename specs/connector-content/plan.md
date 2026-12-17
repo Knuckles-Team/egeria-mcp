@@ -57,6 +57,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R001`: the egeria-mcp console script (scion_sdk.cli:serve) loads the scion_sdk.connector entry point egeria_mcp:connector (egeria_mcp/__init__.py:94), and the SDK build_server serves the packaged skills, ontology and prompts as resources and prompts.
+2. `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `egeria_mcp/prompts/egeria-lineage-analyst.json` served by the SDK from the package.
+3. `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `egeria_mcp/prompts/egeria-operator.json` served by the SDK from the package.
+4. `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `egeria_mcp/prompts/governance_specialist.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

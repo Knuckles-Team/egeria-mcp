@@ -45,10 +45,16 @@ The engine reads this system's documents or records through the connector and se
 - **FR-002**: Glossary, asset and lineage records as federated pack sources. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R002`.
 - **FR-003**: Version-checked write sink for catalog changes. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R003`.
 - **FR-004**: Egeria 6.3 is the supported platform. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R004`.
+- **FR-005**: Egeria lineage analyst agent. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-006**: Egeria operator agent. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-007**: Egeria Open-Metadata Governance Specialist agent. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `egeria-lineage-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-003**: The prompt `egeria-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `governance_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -60,3 +66,6 @@ The engine reads this system's documents or records through the connector and se
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |

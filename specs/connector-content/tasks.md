@@ -22,3 +22,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T016 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R007 Egeria operator agent.
 - [ ] T017 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R008 Egeria Open-Metadata Governance Specialist agent.
 - [ ] T018 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
+- [ ] T019 [US1] CONN-EGERIA-MCP-CONNECTOR-CONTENT-R010 Every hand-written tool states its effect: read, write or destructive.

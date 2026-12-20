@@ -1,17 +1,23 @@
-# egeria-mcp
+# Egeria
 
-Apache Egeria open-metadata **API + MCP Server** for the Arbora ecosystem
-— the metadata / governance / lineage **system-of-record** federated with the
-medulla Knowledge Graph.
+Searches the Egeria metadata catalog for data assets, glossary terms, and classifications, then harvests new metadata from connected source systems.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `egeria-mcp`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/egeria-mcp)](https://pypi.org/project/egeria-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/egeria-mcp)](https://github.com/Knuckles-Team/egeria-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/egeria-mcp)
+- Which data assets are in the catalog?
+- What glossary terms describe customer data?
+- Which assets still have no classification assigned?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Egeria tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install egeria-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `egeria_assert_lineage`, `egeria_classify`, `egeria_create_asset`, `egeria_create_collection`.
 
 ## Overview
 
@@ -58,8 +64,3 @@ egeria-mcp --transport http --host 0.0.0.0 --port 8000
 
 See **[Installation](installation.md)** and **[Deployment](deployment.md)** for the
 full matrix (PyPI extras, Docker image, all transports, reverse proxy, DNS).
-
-## Spec delivery
-
-[Spec delivery dashboard](spec-delivery/). No owned specs are recorded yet.
-Missing requirement and code mappings remain unknown.

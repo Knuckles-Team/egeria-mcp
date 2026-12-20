@@ -1,4 +1,7 @@
 # Egeria Mcp
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/egeria--mcp-blue)](https://knuckles-team.github.io/egeria-mcp/) [![Canopy](https://img.shields.io/badge/canopy-egeria--mcp-green)](https://knuckles-team.github.io/architecture/#repo=egeria-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## API | MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/egeria-mcp)
